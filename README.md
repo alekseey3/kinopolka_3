@@ -1,5 +1,60 @@
 # КиноПолка_3 🎬
 Учебное Spring-приложение для работы с режиссёрами и их успешными фильмами.
+
+# Проект КиноПолка
+
+## Скриншоты
+
+### Создание Режиссёра
+![Создание Режиссёра](src/main/resources/static/images/create_director.jpg)
+
+### Обновление Режиссёра
+![Обновление Режиссёра](src/main/resources/static/images/update_director.jpg)
+
+### Удаление Режиссёра
+![Удаление Режиссёра](src/main/resources/static/images/delete_director.jpg)
+
+### Таблица Аудита
+![Таблица Аудита](src/main/resources/static/images/audit_log.jpg)
+
+### Логи MailHog
+![Логи MailHog](src/main/resources/static/images/mailhog_log.jpg)
+### Создание топика в Artemis
+При настройке JMS и добавлении топика в Artemis, был создан топик `entity.events`. На скриншоте ниже показан процесс создания:
+
+![Создание топика в Artemis](src/main/resources/static/images/artemis_topic_creation.jpg)
+
+
+### 1. Описание функционала
+
+**Функциональность:**
+- Журналирование изменений в базе данных через таблицу `audit_log`.
+- Отправка уведомлений по электронной почте при определённых условиях.
+
+### 2. Скриншоты
+
+#### Операции с режиссёрами
+
+- **Добавление нового режиссёра**  
+  ![Добавление режиссёра](images/create-director.jpg)
+
+- **Редактирование режиссёра**  
+  ![Редактирование режиссёра](images/update-director.jpg)
+
+- **Удаление режиссёра**  
+  ![Удаление режиссёра](images/delete-director.jpg)
+
+#### JMS / уведомления / аудит
+
+- **Письмо в MailHog (уведомление при удалении режиссёра)**  
+  ![MailHog: уведомление при удалении](images/mailhog-notification-delete.jpg)
+
+- **Таблица `audit_log` в pgAdmin (журнал изменений)**  
+  ![Таблица аудита](images/db-audit-log.jpg)
+
+- **Artemis Console: топик/address `entity.events` (MULTICAST)**  
+  ![Artemis Console](images/artemis-topic-entity-events.jpg)
+---
 ## Соответствие требованиям практической работы №3 
 
 ### Задание 1. Сравнение JAX-RS и Spring REST, выбор технологии
