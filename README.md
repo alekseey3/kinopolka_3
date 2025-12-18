@@ -1,30 +1,6 @@
 # КиноПолка_3 🎬
 Учебное Spring-приложение для работы с режиссёрами и их успешными фильмами.
 
-# Проект КиноПолка
-
-## Скриншоты
-
-### Создание Режиссёра
-![Создание Режиссёра](src/main/resources/static/images/create_director.jpg)
-
-### Обновление Режиссёра
-![Обновление Режиссёра](src/main/resources/static/images/update_director.jpg)
-
-### Удаление Режиссёра
-![Удаление Режиссёра](src/main/resources/static/images/delete_director.jpg)
-
-### Таблица Аудита
-![Таблица Аудита](src/main/resources/static/images/audit_log.jpg)
-
-### Логи MailHog
-![Логи MailHog](src/main/resources/static/images/mailhog_log.jpg)
-### Создание топика в Artemis
-При настройке JMS и добавлении топика в Artemis, был создан топик `entity.events`. На скриншоте ниже показан процесс создания:
-
-![Создание топика в Artemis](src/main/resources/static/images/artemis_topic_creation.jpg)
-
-
 ### 1. Описание функционала
 
 **Функциональность:**
@@ -36,25 +12,49 @@
 #### Операции с режиссёрами
 
 - **Добавление нового режиссёра**  
-  ![Добавление режиссёра](images/create-director.jpg)
+  ![Добавление режиссёра](screenshots/create-director.jpg)
 
 - **Редактирование режиссёра**  
-  ![Редактирование режиссёра](images/update-director.jpg)
+  ![Редактирование режиссёра](screenshots/update-director.jpg)
 
 - **Удаление режиссёра**  
-  ![Удаление режиссёра](images/delete-director.jpg)
+  ![Удаление режиссёра](screenshots/delete-director.jpg)
 
 #### JMS / уведомления / аудит
 
 - **Письмо в MailHog (уведомление при удалении режиссёра)**  
-  ![MailHog: уведомление при удалении](images/mailhog-notification-delete.jpg)
+  ![MailHog: уведомление при удалении](screenshots/mailhog_log.jpg)
 
 - **Таблица `audit_log` в pgAdmin (журнал изменений)**  
-  ![Таблица аудита](images/db-audit-log.jpg)
+  ![Таблица аудита](screenshots/audit-log.jpg)
 
 - **Artemis Console: топик/address `entity.events` (MULTICAST)**  
-  ![Artemis Console](images/artemis-topic-entity-events.jpg)
----
+  ![Artemis Console](screenshots/artemis_topic_creation.jpg)
+
+## Как запустить приложение
+
+1. **Запуск Docker контейнеров**:
+    - Запустите **Artemis (JMS Broker)**:
+      ```bash
+      docker run -d --name artemis -p 61616:61616 -p 8161:8161 -e ARTEMIS_USER=admin -e ARTEMIS_PASSWORD=admin apache/activemq-artemis:latest
+      ```
+      Админка: [http://localhost:8161](http://localhost:8161) (логин: `admin`, пароль: `admin`).
+
+    - Запустите **MailHog (для email уведомлений)**:
+      ```bash
+      docker run -d --name mailhog -p 1025:1025 -p 8025:8025 mailhog/mailhog
+      ```
+      Интерфейс: [http://localhost:8025](http://localhost:8025).
+
+2. **Запуск приложения**:
+    - Откройте проект в вашей IDE (например, IntelliJ IDEA).
+    - Запустите файл `KinopolkaApplication.java` как Spring Boot приложение.
+
+3. **Проверьте функциональность**:
+    - Используйте UI или **Postman** для тестирования API (POST/PUT/DELETE).
+    - Проверьте **pgAdmin** для записей в таблице `audit_log`.
+    - Проверьте **MailHog** для уведомлений.
+
 ## Соответствие требованиям практической работы №3 
 
 ### Задание 1. Сравнение JAX-RS и Spring REST, выбор технологии
